@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="خرج‌نامه - مدیریت ساده و سریع هزینه‌ها و درآمدهای شخصی" />
+  <title>خرج‌نامه | مدیریت هزینه شخصی</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="logo">
+        <span class="logo__icon" aria-hidden="true">₮</span>
+        <span>خرج‌نامه</span>
+      </div>
+      <div class="header__actions">
+        <button class="btn btn--ghost" id="exportBtn" type="button">خروجی CSV</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary" aria-label="خلاصه وضعیت">
+      <article class="card summary__card summary__card--balance">
+        <h2>موجودی</h2>
+        <p class="summary__value" id="balance">۰</p>
+      </article>
+      <article class="card summary__card summary__card--income">
+        <h2>درآمد</h2>
+        <p class="summary__value" id="totalIncome">۰</p>
+      </article>
+      <article class="card summary__card summary__card--expense">
+        <h2>هزینه</h2>
+        <p class="summary__value" id="totalExpense">۰</p>
+      </article>
+    </section>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="formTitle">
+        <h2 id="formTitle" class="card__title">ثبت تراکنش جدید</h2>
+        <form id="txForm" class="form" novalidate>
+          <div class="type-switch" role="radiogroup" aria-label="نوع تراکنش">
+            <label><input type="radio" name="type" value="expense" checked /><span>هزینه</span></label>
+            <label><input type="radio" name="type" value="income" /><span>درآمد</span></label>
+          </div>
+          <label class="field">
+            <span>عنوان</span>
+            <input type="text" id="title" placeholder="مثلاً خرید سوپرمارکت" maxlength="60" required />
+          </label>
+          <label class="field">
+            <span>مبلغ (تومان)</span>
+            <input type="number" id="amount" min="1" step="1" placeholder="250000" required />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>دسته‌بندی</span>
+              <select id="category"></select>
+            </label>
+            <label class="field">
+              <span>تاریخ</span>
+              <input type="date" id="date" required />
+            </label>
+          </div>
+          <p class="form__error" id="formError" role="alert"></p>
+          <button class="btn btn--primary" type="submit">افزودن</button>
+        </form>
+
+        <div class="budget">
+          <div class="budget__head">
+            <h3>بودجه ماهانه</h3>
+            <button class="link-btn" id="editBudget" type="button">ویرایش</button>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress__bar" id="budgetBar"></div></div>
+          <p class="budget__text" id="budgetText"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <h2 id="chartTitle" class="card__title">هزینه‌ها بر اساس دسته</h2>
+        <div class="chart">
+          <canvas id="chart" width="260" height="260" aria-label="نمودار هزینه‌ها"></canvas>
+          <ul class="legend" id="legend"></ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="listTitle">
+      <div class="list-head">
+        <h2 id="listTitle" class="card__title">تراکنش‌ها</h2>
+        <div class="filters">
+          <input type="search" id="search" placeholder="جستجو..." aria-label="جستجو" />
+          <select id="filterType" aria-label="فیلتر نوع">
+            <option value="all">همه</option>
+            <option value="income">درآمد</option>
+            <option value="expense">هزینه</option>
+          </select>
+          <select id="filterCategory" aria-label="فیلتر دسته"></select>
+        </div>
+      </div>
+      <ul class="tx-list" id="txList"></ul>
+      <p class="empty" id="emptyState" hidden>تراکنشی پیدا نشد.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>ساخته شده با HTML، CSS و JavaScript توسط امیرحسین</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
