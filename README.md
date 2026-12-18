@@ -60,4 +60,4 @@ This is a front-end practice project. Data is stored only in your browser and is
 
 ## 👨‍💻 Author
 
-**Amirhosein Bagheri**
+**Amirhosein Baghjari**
